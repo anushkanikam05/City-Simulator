@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Simulator: Fix Your City</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- TOP BAR: STATS DASHBOARD -->
+        <header class="top-bar">
+            <div class="stat-card budget">
+                <span class="label">💰 Budget</span>
+                <span id="stat-budget" class="value">$10,000</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">🚦 Traffic</span>
+                <div class="progress-bg"><div id="bar-traffic" class="progress-fill"></div></div>
+            </div>
+            <div class="stat-card">
+                <span class="label">🌫️ Pollution</span>
+                <div class="progress-bg"><div id="bar-pollution" class="progress-fill"></div></div>
+            </div>
+            <div class="stat-card">
+                <span class="label">📊 Jobs</span>
+                <div id="stat-employment" class="value">50%</div>
+            </div>
+            <div class="stat-card">
+                <span class="label">😊 Happiness</span>
+                <div class="progress-bg"><div id="bar-happiness" class="progress-fill"></div></div>
+            </div>
+        </header>
+
+        <main class="game-layout">
+            <!-- CENTER: VISUAL AREA -->
+            <section class="city-viewport" id="city-visual">
+                <div id="pollution-overlay"></div>
+                <div class="city-elements">
+                    <div class="sky"></div>
+                    <div class="buildings">🏙️🏙️🏙️🏙️</div>
+                    <div class="roads">🛣️</div>
+                </div>
+                <div id="event-popup" class="hidden">
+                    <h3 id="event-title">Event!</h3>
+                    <p id="event-desc">Something is happening...</p>
+                </div>
+            </section>
+
+            <!-- SIDEBAR: ACTION PANEL -->
+            <aside class="controls-panel">
+                <h2>Mayor Actions</h2>
+                <div class="button-grid">
+                    <button onclick="handleAction('road')">Build Roads <small>-$500</small></button>
+                    <button onclick="handleAction('transport')">Public Transport <small>-$1200</small></button>
+                    <button onclick="handleAction('factory')">Open Factory <small>+$2000</small></button>
+                    <button onclick="handleAction('park')">Create Park <small>-$800</small></button>
+                    <button onclick="handleAction('health')">Healthcare <small>-$1500</small></button>
+                    <button onclick="handleAction('jobs')">Job Program <small>-$1000</small></button>
+                </div>
+                
+                <div class="audio-controls">
+                    <button id="mute-btn" onclick="toggleMute()">🔊 Sound On</button>
+                </div>
+            </aside>
+        </main>
+
+        <!-- OVERLAYS -->
+        <div id="screen-overlay" class="hidden">
+            <div class="modal">
+                <h1 id="result-title">Game Over</h1>
+                <p id="result-message">Your city has fallen.</p>
+                <p>Mayor Score: <span id="final-score">0</span></p>
+                <button class="restart-btn" onclick="resetGame()">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop autoplay>
+    <source src="bgmusic.mp3" type="audio/mpeg">
+</audio>
+    
+
+    <script src="script.js"></script>
+</body>
+</html>

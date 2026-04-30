@@ -1,0 +1,150 @@
+:root {
+    --glass: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --bg-dark: #0f172a;
+    --primary: #3b82f6;
+    --danger: #ef4444;
+    --success: #10b981;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+body {
+    background: var(--bg-dark);
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+    transition: background 1s ease;
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 20px;
+}
+
+/* TOP BAR */
+.top-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.label { display: block; font-size: 0.8rem; opacity: 0.8; margin-bottom: 5px; }
+.value { font-size: 1.2rem; font-weight: bold; }
+
+.progress-bg { background: rgba(0,0,0,0.3); height: 8px; border-radius: 4px; overflow: hidden; margin-top: 5px; }
+.progress-fill { height: 100%; width: 50%; transition: width 0.5s ease, background 0.3s; background: var(--primary); }
+
+/* LAYOUT */
+.game-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    flex: 1;
+}
+
+/* CITY VIEWPORT */
+.city-viewport {
+    position: relative;
+    background: linear-gradient(to bottom, #1e293b, #334155);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--glass-border);
+}
+
+#pollution-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(100, 100, 100, 0);
+    pointer-events: none;
+    transition: background 1s, backdrop-filter 1s;
+}
+
+.city-elements { font-size: 5rem; text-align: center; }
+
+/* ACTION PANEL */
+.controls-panel {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+button {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+button:hover { background: var(--primary); transform: translateY(-2px); }
+button:active { transform: scale(0.95); }
+button small { display: block; opacity: 0.6; }
+
+/* POPUPS */
+#event-popup {
+    position: absolute;
+    top: 20px;
+    background: #f59e0b;
+    padding: 15px 25px;
+    border-radius: 10px;
+    color: black;
+    animation: slideIn 0.5s forwards;
+    z-index: 10;
+}
+
+@keyframes slideIn { from { transform: translateY(-100px); } to { transform: translateY(0); } }
+
+/* OVERLAYS */
+#screen-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal {
+    background: var(--bg-dark);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid var(--primary);
+}
+
+.hidden { display: none !important; }
+
+.budget-low { box-shadow: inset 0 0 50px rgba(239, 68, 68, 0.4); animation: pulseRed 2s infinite; }
+@keyframes pulseRed { 0%, 100% { border-color: var(--danger); } 50% { border-color: transparent; } }
